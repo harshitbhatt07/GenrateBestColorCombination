@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>findcolor</title>
+    <style>
+      body {
+        text-align: center;
+        align-items: center;
+        /* display: contents; */
+        height: 100vh;
+        background-image: linear-gradient(
+          to right top,
+          #051937,
+          #004d7a,
+          #008793,
+          #00bf72,
+          #a8eb12
+        );
+      }
+      #mybtn {
+        color: white;
+        background-color: #a8eb12;
+        border: 1px solid black;
+        border-radius: 20px;
+        padding: 0.5rem;
+      }
+      #mybtn2 {
+        color: white;
+        background-color: #507208;
+        border: 1px solid black;
+        border-radius: 20px;
+        padding: 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <h1>Make Your Best Color Combination</h1>
+      <button id="mybtn">Click to change</button>
+      <button id="mybtn2">Click to change</button>
+    </div>
+    <h2><i>copy your color code here</i></h2>
+    <div class="cpycode1">
+      background-image: linear-gradient(to right
+      rgb(123,265,245),rgb(152,62,198))
+    </div>
+    <script>
+      let btn1 = document.getElementById("mybtn");
+      let btn2 = document.getElementById("mybtn2");
+      let divtext = document.querySelector(".cpycode1");
+      let rgb1 = 0;
+      let rgb2 = 0;
+      let hexavalue = () => {
+        let myhexa = "1234567890abcdef";
+        let colors = "#";
+        for (let i = 0; i < 6; i++) {
+          colors = colors + myhexa[Math.floor(Math.random() * 16)];
+        }
+        return colors;
+      };
+      let clickev = () => {
+        document.body.style.backgroundImage = `linear-gradient(to right, ${rgb1},${rgb2})`;
+        divtext.innerHTML = `background-image: linear-gradient(to right , ${rgb1},${rgb2})`;
+      };
+      let handlebtn1 = () => {
+        rgb1 = hexavalue();
+        clickev();
+      };
+      let handlebtn2 = () => {
+        rgb2 = hexavalue();
+        clickev();
+      };
+      let copycolor = () => {
+        navigator.clipboard.writeText(divtext.innerText);
+        alert("copyed");
+      };
+      btn1.addEventListener("click", handlebtn1);
+      btn2.addEventListener("click", handlebtn2);
+      divtext.addEventListener("click", copycolor);
+    </script>
+  </body>
+</html>
